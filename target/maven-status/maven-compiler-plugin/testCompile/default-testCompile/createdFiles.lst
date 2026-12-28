@@ -1,0 +1,3 @@
+com\sauce\base\BaseTest.class
+com\sauce\tests\AppTest.class
+com\sauce\tests\DbJdbconnectionTest.class

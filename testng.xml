@@ -3,7 +3,8 @@
 <suite name="SauceDemo Test Suite" parallel="methods" thread-count="3">
   <test name="Application Tests">
     <classes>
-      <class name="com.sauce.AppTest"/>
+      <class name="com.sauce.tests.AppTest"/>
+      <class name="com.sauce.tests.DbJdbconnectionTest"/>
     </classes>
   </test>
 </suite>
