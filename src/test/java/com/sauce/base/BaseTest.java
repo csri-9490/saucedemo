@@ -14,12 +14,11 @@ import org.testng.annotations.AfterMethod;
 
 public class BaseTest {
 
-    protected WebDriver driver;
-
     @BeforeMethod
     public void setUp() {
 
            DriverFactory.initializeDriver();
+
 
         getDriver().get("https://www.saucedemo.com/");
     }
