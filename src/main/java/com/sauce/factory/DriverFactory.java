@@ -21,11 +21,15 @@ public class DriverFactory {
 
         String browser = System.getProperty("browser", "chrome");
 
-        boolean headless = Boolean.parseBoolean(
-                System.getProperty("headless", "false"));
+boolean isCI = "true".equalsIgnoreCase(
+        System.getenv("GITHUB_ACTIONS"));
 
-        System.out.println("Browser: " + browser);
-        System.out.println("Headless: " + headless);
+boolean headless = Boolean.parseBoolean(
+        System.getProperty("headless", String.valueOf(isCI)));
+
+System.out.println("Browser: " + browser);
+System.out.println("Headless: " + headless);
+System.out.println("GitHub Actions: " + isCI);
 
         switch (browser.toLowerCase()) {
 

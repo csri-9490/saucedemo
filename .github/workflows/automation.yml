@@ -3,8 +3,7 @@ name: Selenium Automation
 
 on:
   workflow_dispatch:
-     inputs:
-
+    inputs:
       browser:
         description: 'Select Browser'
         required: true
@@ -49,7 +48,7 @@ jobs:
 
     steps:
 
-      - name: Checkout code
+      - name: Checkout Code
         uses: actions/checkout@v4
 
       - name: Setup Java
@@ -67,6 +66,7 @@ jobs:
             echo "DB_PASSWORD is missing"
             exit 1
           fi
+
           echo "DB_PASSWORD is configured successfully"
 
       - name: Initialize MySQL Database
@@ -83,20 +83,53 @@ jobs:
           INSERT INTO Employeeinfo (name)
           VALUES ('Srikanth'), ('Ramesh'), ('Suresh');
 
-          SELECT * FROM Employeeinfo;
-
           SQL
+
+      - name: Display Execution Configuration
+        env:
+          BROWSER: ${{ inputs.browser }}
+          HEADLESS: ${{ inputs.headless }}
+        run: |
+          echo "Selected Browser: $BROWSER"
+          echo "Selected Headless: $HEADLESS"
+          java -version
+          mvn -version
+
+      - name: Install Virtual Display
+        if: ${{ inputs.headless == 'false' }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth
 
       - name: Execute Selenium Tests
         env:
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
-        run: mvn clean test -DtrimStackTrace=false
+          BROWSER: ${{ inputs.browser }}
+          HEADLESS: ${{ inputs.headless }}
+
+        run: |
+          echo "Executing tests on browser: $BROWSER"
+          echo "Headless mode: $HEADLESS"
+
+          if [ "$HEADLESS" = "false" ]; then
+
+            xvfb-run -a mvn clean test \
+              -Dbrowser="$BROWSER" \
+              -Dheadless="$HEADLESS" \
+              -DtrimStackTrace=false
+
+          else
+
+            mvn clean test \
+              -Dbrowser="$BROWSER" \
+              -Dheadless="$HEADLESS" \
+              -DtrimStackTrace=false
+
+          fi
 
       - name: Display Test Failure Details
         if: failure()
         run: |
-          echo "Displaying Surefire test reports"
-
           if [ -d target/surefire-reports ]; then
             find target/surefire-reports -name "*.txt" -exec cat {} \;
           else
@@ -109,3 +142,4 @@ jobs:
         with:
           name: Selenium-Test-Reports
           path: target/surefire-reports/
+          if-no-files-found: warn
