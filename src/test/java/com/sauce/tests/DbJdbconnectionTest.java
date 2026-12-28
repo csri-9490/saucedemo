@@ -8,8 +8,13 @@ import java.sql.Statement;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
-public class DbJdbconnectionTest {
-    public static void main(String[] args) throws SQLException {
+import org.testng.annotations.Test;
+
+import com.sauce.base.BaseTest;
+public class DbJdbconnectionTest extends BaseTest {
+    // public static void main(String[] args) throws SQLException {
+    @Test
+    public void testDatabaseConnection() {
         String host = "localhost";
         String port = "3306";
         String password = System.getenv("DB_PASSWORD");
@@ -18,7 +23,7 @@ public class DbJdbconnectionTest {
         }
 
         String url = "jdbc:mysql://" + host + ":" + port + "/QAdbt";
-        WebDriver driver = new ChromeDriver();
+        // WebDriver driver = new ChromeDriver();
         driver.get("https://login.salesforce.com/?login=1");
         try (Connection conn = DriverManager.getConnection(url, "root", password);
              Statement stmt = conn.createStatement();

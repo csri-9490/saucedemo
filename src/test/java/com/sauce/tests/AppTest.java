@@ -9,7 +9,7 @@ public class AppTest extends BaseTest {
 
     @Test
     public void shouldOpenSauceDemo() {
-        driver.get().get("https://www.saucedemo.com/");
+        driver.get("https://www.saucedemo.com/");
     }
 
   
