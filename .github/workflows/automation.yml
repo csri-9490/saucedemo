@@ -8,6 +8,24 @@ jobs:
 
     runs-on: ubuntu-latest
 
+    services:
+      mysql:
+        image: mysql:8.0
+
+        env:
+          MYSQL_ROOT_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          MYSQL_DATABASE: QAdbt
+          MYSQL_ROOT_HOST: "%"
+
+        ports:
+          - 3306:3306
+
+        options: >-
+          --health-cmd="mysqladmin ping"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
     steps:
 
       - name: Checkout code
@@ -18,9 +36,33 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
+          cache: maven
+
+      - name: Initialize MySQL Database
+        env:
+          MYSQL_PWD: ${{ secrets.DB_PASSWORD }}
+        run: |
+          mysql -h 127.0.0.1 -P 3306 -u root QAdbt <<'SQL'
+
+          CREATE TABLE IF NOT EXISTS Employeeinfo (
+              id INT PRIMARY KEY AUTO_INCREMENT,
+              name VARCHAR(100)
+          );
+
+          INSERT INTO Employeeinfo (name)
+          VALUES ('Srikanth'), ('Ramesh'), ('Suresh');
+
+          SQL
 
       - name: Execute Selenium Tests
         env:
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
 
-        run: mvn clean test
+        run: mvn clean test -e
+
+      - name: Upload Test Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Selenium-Test-Reports
+          path: target/surefire-reports/
