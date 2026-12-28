@@ -1,6 +1,5 @@
 package com.sauce.factory;
 
-package com.sauce.factory;
 
 import org.openqa.selenium.WebDriver;
 

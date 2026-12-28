@@ -2,34 +2,34 @@
 <testng-results ignored="0" total="2" passed="2" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2026-12-28T23:43:17 IST" name="SauceDemo Test Suite" finished-at="2026-12-28T23:43:27 IST" duration-ms="10415">
+  <suite started-at="2026-12-29T00:15:13 IST" name="SauceDemo Test Suite" finished-at="2026-12-29T00:15:20 IST" duration-ms="7070">
     <groups>
     </groups>
-    <test started-at="2026-12-28T23:43:17 IST" name="Application Tests" finished-at="2026-12-28T23:43:27 IST" duration-ms="10415">
+    <test started-at="2026-12-29T00:15:13 IST" name="Application Tests" finished-at="2026-12-29T00:15:20 IST" duration-ms="7070">
       <class name="com.sauce.tests.DbJdbconnectionTest">
-        <test-method is-config="true" signature="setUp()[pri:0, instance:com.sauce.tests.DbJdbconnectionTest@2d9d4f9d]" started-at="2026-12-28T23:43:17 IST" name="setUp" finished-at="2026-12-28T23:43:22 IST" duration-ms="5451" status="PASS">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:com.sauce.tests.DbJdbconnectionTest@4c6e276e]" started-at="2026-12-29T00:15:13 IST" name="setUp" finished-at="2026-12-29T00:15:18 IST" duration-ms="4072" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="testDatabaseConnection()[pri:0, instance:com.sauce.tests.DbJdbconnectionTest@2d9d4f9d]" started-at="2026-12-28T23:43:22 IST" name="testDatabaseConnection" finished-at="2026-12-28T23:43:27 IST" duration-ms="4903" status="PASS">
+        <test-method signature="testDatabaseConnection()[pri:0, instance:com.sauce.tests.DbJdbconnectionTest@4c6e276e]" started-at="2026-12-29T00:15:18 IST" name="testDatabaseConnection" finished-at="2026-12-29T00:15:20 IST" duration-ms="2491" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testDatabaseConnection -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.sauce.tests.DbJdbconnectionTest@2d9d4f9d]" started-at="2026-12-28T23:43:27 IST" name="tearDown" finished-at="2026-12-28T23:43:27 IST" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.sauce.tests.DbJdbconnectionTest@4c6e276e]" started-at="2026-12-29T00:15:20 IST" name="tearDown" finished-at="2026-12-29T00:15:20 IST" duration-ms="426" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
       </class> <!-- com.sauce.tests.DbJdbconnectionTest -->
       <class name="com.sauce.tests.AppTest">
-        <test-method is-config="true" signature="setUp()[pri:0, instance:com.sauce.tests.AppTest@75f9eccc]" started-at="2026-12-28T23:43:17 IST" name="setUp" finished-at="2026-12-28T23:43:21 IST" duration-ms="4736" status="PASS">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:com.sauce.tests.AppTest@3b2c72c2]" started-at="2026-12-29T00:15:13 IST" name="setUp" finished-at="2026-12-29T00:15:18 IST" duration-ms="4067" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="shouldOpenSauceDemo()[pri:0, instance:com.sauce.tests.AppTest@75f9eccc]" started-at="2026-12-28T23:43:21 IST" name="shouldOpenSauceDemo" finished-at="2026-12-28T23:43:22 IST" duration-ms="160" status="PASS">
+        <test-method signature="shouldOpenSauceDemo()[pri:0, instance:com.sauce.tests.AppTest@3b2c72c2]" started-at="2026-12-29T00:15:18 IST" name="shouldOpenSauceDemo" finished-at="2026-12-29T00:15:18 IST" duration-ms="118" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- shouldOpenSauceDemo -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.sauce.tests.AppTest@75f9eccc]" started-at="2026-12-28T23:43:22 IST" name="tearDown" finished-at="2026-12-28T23:43:24 IST" duration-ms="2559" status="PASS">
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.sauce.tests.AppTest@3b2c72c2]" started-at="2026-12-29T00:15:18 IST" name="tearDown" finished-at="2026-12-29T00:15:18 IST" duration-ms="591" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->

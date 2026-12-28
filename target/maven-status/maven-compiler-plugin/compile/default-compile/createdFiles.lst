@@ -1,2 +1,3 @@
 com\sauce\App.class
+com\sauce\factory\DriverFactory.class
 com\sauce\utilities\DatabaseUtils.class
