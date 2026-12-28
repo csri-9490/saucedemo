@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-28T17:24:15 IST" name="SauceDemo Test Suite" finished-at="2026-12-28T17:24:26 IST" duration-ms="11219">
+    <groups>
+    </groups>
+    <test started-at="2026-12-28T17:24:15 IST" name="Application Tests" finished-at="2026-12-28T17:24:26 IST" duration-ms="11219">
+      <class name="com.sauce.AppTest">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:com.sauce.AppTest@35fc6dc4]" started-at="2026-12-28T17:24:15 IST" name="setUp" finished-at="2026-12-28T17:24:25 IST" duration-ms="10265" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="shouldOpenSauceDemo()[pri:0, instance:com.sauce.AppTest@35fc6dc4]" started-at="2026-12-28T17:24:25 IST" name="shouldOpenSauceDemo" finished-at="2026-12-28T17:24:26 IST" duration-ms="625" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- shouldOpenSauceDemo -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.sauce.AppTest@35fc6dc4]" started-at="2026-12-28T17:24:26 IST" name="tearDown" finished-at="2026-12-28T17:24:26 IST" duration-ms="289" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- com.sauce.AppTest -->
+    </test> <!-- Application Tests -->
+  </suite> <!-- SauceDemo Test Suite -->
+</testng-results>
