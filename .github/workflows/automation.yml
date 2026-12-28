@@ -1,3 +1,4 @@
+
 name: Selenium Automation
 
 on:
@@ -38,6 +39,16 @@ jobs:
           java-version: '25'
           cache: maven
 
+      - name: Verify Database Secret
+        env:
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+        run: |
+          if [ -z "$DB_PASSWORD" ]; then
+            echo "DB_PASSWORD is missing"
+            exit 1
+          fi
+          echo "DB_PASSWORD is configured successfully"
+
       - name: Initialize MySQL Database
         env:
           MYSQL_PWD: ${{ secrets.DB_PASSWORD }}
@@ -52,13 +63,25 @@ jobs:
           INSERT INTO Employeeinfo (name)
           VALUES ('Srikanth'), ('Ramesh'), ('Suresh');
 
+          SELECT * FROM Employeeinfo;
+
           SQL
 
       - name: Execute Selenium Tests
         env:
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+        run: mvn clean test -DtrimStackTrace=false
 
-        run: mvn clean test -e
+      - name: Display Test Failure Details
+        if: failure()
+        run: |
+          echo "Displaying Surefire test reports"
+
+          if [ -d target/surefire-reports ]; then
+            find target/surefire-reports -name "*.txt" -exec cat {} \;
+          else
+            echo "No Surefire reports generated"
+          fi
 
       - name: Upload Test Reports
         if: always()
