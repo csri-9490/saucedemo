@@ -3,6 +3,26 @@ name: Selenium Automation
 
 on:
   workflow_dispatch:
+     inputs:
+
+      browser:
+        description: 'Select Browser'
+        required: true
+        default: 'chrome'
+        type: choice
+        options:
+          - chrome
+          - firefox
+          - edge
+
+      headless:
+        description: 'Run in Headless Mode'
+        required: true
+        default: 'true'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
 
 jobs:
   automation-tests:

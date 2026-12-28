@@ -7,6 +7,9 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
 import org.testng.annotations.BeforeMethod;
+
+import com.sauce.factory.DriverFactory;
+
 import org.testng.annotations.AfterMethod;
 
 public class BaseTest {
@@ -16,36 +19,18 @@ public class BaseTest {
     @BeforeMethod
     public void setUp() {
 
-        ChromeOptions options = new ChromeOptions();
+           DriverFactory.initializeDriver();
 
-        if ("true".equalsIgnoreCase(
-                System.getenv("GITHUB_ACTIONS"))) {
+        getDriver().get("https://www.saucedemo.com/");
+    }
+    public WebDriver getDriver() {
 
-            options.addArguments("--headless=new");
-            options.addArguments("--no-sandbox");
-            options.addArguments("--disable-dev-shm-usage");
-            options.addArguments("--window-size=1920,1080");
-
-            System.out.println("Running in Headless Mode");
-
-        } else {
-
-            System.out.println("Running in Normal Mode");
-        }
-
-        driver = new ChromeDriver(options);
-
-        driver.manage().timeouts()
-              .implicitlyWait(Duration.ofSeconds(10));
-
-        driver.get("https://www.saucedemo.com/");
+        return DriverFactory.getDriver();
     }
 
-    @AfterMethod(alwaysRun = true)
+   @AfterMethod(alwaysRun = true)
     public void tearDown() {
 
-        if (driver != null) {
-            driver.quit();
-        }
+        DriverFactory.quitDriver();
     }
 }
